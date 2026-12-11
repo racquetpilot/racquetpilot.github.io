@@ -1,8 +1,8 @@
-/* racquetpilot.com v2 — T-U-001 색상 기준: Light = 미네랄 블루(기본), Dark = 나이트·아이스(규칙만 준비, 전환 UI 없음).
-   정본 docs/design/2026-10-07-theme-pair/theme-tokens.json. 역할 토큰으로만 색을 쓴다.
+/* racquetpilot.com v2 — Light 값은 S1 웹(2026-12-10, 흰 바탕·중립 글자·작은 파랑 강조). Dark = 나이트·아이스(규칙만 준비, 전환 UI 없음).
+   S1 정본 docs/design/2026-12-09-s1-app-web-handoff/tokens.json(web.light) · 이전 Light 정본 docs/design/2026-10-07-theme-pair/theme-tokens.json. 역할 토큰으로만 색을 쓴다.
    --lime/--green 은 예전 이름의 별칭(행동색/링크색) — 하위 페이지 호환용.
    데모 단계. 서체는 Google Fonts(IBM Plex Sans KR) — 정식 배포 전 Pretendard 자체 호스팅으로 교체. */
-:root{--paper:#EEF2F5;--card:#FFFFFF;--soft:#DFE9EF;--ink:#253744;--ink2:#566775;--line:#CDD7DD;--action:#305B76;--action2:#27495F;--on-action:#FFFFFF;--link:#305B76;--selected:#D0E2ED;--selected-ink:#243F51;--focus:#305B76;--data:#3C647E;--feature:#E5EEF3;--header:#253F51;--header-ink:#FFFFFF;--shade:rgba(37,55,68,.55);--lime:var(--action);--lime2:var(--selected);--green:var(--link);--r:20px;--w:1120px}
+:root{--bg:#FFFFFF;--paper:#F7F8F8;--card:#FFFFFF;--soft:#EFF3FA;--ink:#20282C;--ink2:#616B70;--line:#E1E5E6;--field-line:#828C91;--action:#2854A3;--action2:#1F4482;--on-action:#FFFFFF;--link:#2854A3;--selected:#EFF3FA;--selected-ink:#2854A3;--focus:#2854A3;--data:#2854A3;--feature:#F7F8F8;--header:#FFFFFF;--header-ink:#20282C;--shade:rgba(37,55,68,.55);--lime:var(--action);--lime2:var(--selected);--green:var(--link);--r:20px;--w:1120px}
 :root[data-theme="dark"]{--paper:#171F27;--card:#232E38;--soft:#303E49;--ink:#F1F5F7;--ink2:#B3C1CA;--line:#45545F;--action:#B6D9E7;--action2:#CADFE8;--on-action:#1C3542;--link:#B6D9E7;--selected:#B6D9E7;--selected-ink:#1C3542;--focus:#B6D9E7;--data:#CADFE8;--feature:#293944;--header:#171F27;--header-ink:#F1F5F7;--shade:rgba(0,0,0,.6)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -303,3 +303,39 @@ section.block{padding-block:48px}
 .recap{display:none}html[data-review] .recap{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:600;color:#8A4B12;background:#FBF3E4;padding:3px 8px;border-radius:6px}
 @media (max-width:820px){.shots{grid-template-columns:1fr;gap:22px}.shot{grid-template-columns:1fr;justify-items:center;text-align:center}.shot .ex-shot{width:min(250px,100%);justify-self:center}}
 @media (max-width:1100px) and (min-width:821px){.shot{grid-template-columns:190px minmax(0,1fr)}}
+/* Q-02-033 (12/10) — 앱 캡처를 그래프 카드 위까지 자른 판(786×628). 폰 틀 대신 카드로, 비율 그대로 */
+.hero .devphone.crop{width:min(330px,100%);padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 20px 40px rgba(23,44,67,.12)}
+.hero .devphone.crop .dev-scr{border-radius:19px}
+.hero .devphone.crop .dev-scr img,.ex-shot.crop img{aspect-ratio:393/314}
+.ex-shot.crop{border-radius:20px}
+/* 320폭 가로 넘침(12/10) — 줄바꿈 금지 두 곳이 화면보다 넓을 때만 줄을 바꾼다 */
+@media (max-width:374px){.hero .ctas .btn{white-space:normal;text-align:center}.proof-line .link{display:inline-block;white-space:normal}}
+/* ---- S1 P1 (H-PM-037-NIGHT-FINAL §6, 12/10) — 흰 머리·작은 파랑 강조·평평한 구간. 색 값은 :root 토큰, 여기는 모양만 ---- */
+body{background:var(--bg)}
+body>header::before{border-bottom:1px solid var(--line)}
+body>header .nav ul{opacity:1;color:var(--ink2)}
+body>header .nav ul a:hover{color:var(--ink)}
+body>header .nav ul a.on{color:var(--ink);border-bottom-color:var(--action)}
+body>header .nav ul a.lang{border-color:var(--field-line)}
+body>header .btn.primary{background:transparent;color:var(--ink);border:1px solid var(--field-line)}
+body>header .btn.primary:hover{background:transparent;color:var(--action);border-color:var(--action)}
+.btn{border-radius:8px}
+.btn.secondary{color:var(--ink);border:1px solid var(--field-line)}.btn.secondary:hover{color:var(--action);border-color:var(--action)}
+.lbl{color:var(--ink);letter-spacing:.16em;word-break:keep-all}
+.form input,.form select,.form textarea{border-color:var(--field-line)}
+.sheet section.block+section.block{border-top:1px solid var(--line)}
+.sheet .hero .eyebrow .lbl::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--action);margin-right:8px;vertical-align:2px}
+.sheet .hero-media .decor{display:none}
+.sheet .hero .devphone,.sheet .hero-media .cap{width:min(380px,100%)}
+.sheet .hero .devphone{padding:0;border:1px solid var(--line);border-radius:20px;background:var(--card);box-shadow:0 18px 55px rgba(24,43,53,.08)}
+.sheet .hero .devphone .dev-scr{border-radius:19px}
+.sheet .hero .devphone .dev-scr img{aspect-ratio:auto}
+.sheet .hero-media .cap{background:none;padding:0}
+.sheet .scene{border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0;background:none}
+.sheet .scene-grid.three .scene.with-shot{padding-top:22px}
+.sheet .scene .scene-ref{word-break:keep-all}
+.sheet .ev-grid article{border-top:1px solid var(--line)}
+.sheet .check-grid article,.sheet .ctx,.sheet .join-steps li{border-radius:12px}
+.sheet #context .maker-in{background:var(--card);border:1px solid var(--line)}
+.sheet #context{background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+@media (max-width:520px){.sheet .hero .devphone{border-radius:16px}.sheet .hero .devphone .dev-scr{border-radius:15px}}
