@@ -70,7 +70,7 @@ Multiply that by how often you play, how much spin you hit with, and how sensiti
 
 ## How we measure it
 
-The principle is sound. Dampener off, tap the middle of the stringbed, and the phone's microphone reads the frequency. Tighter is higher, looser is lower. From that frequency the app gives today's tension (an estimate) and the **percent of day one**. No equipment, no recording, no account. Private beta on iPhone and Android.
+The principle is sound. Dampener off, tap the middle of the stringbed, and the phone's microphone reads the frequency. Tighter is higher, looser is lower. From that frequency the app gives today's tension (an estimate) and the **percent of day one**. No equipment, no recording, no sign-in required. Private beta on iPhone and Android.
 
 ![Tap the middle of the stringbed with a screwdriver handle, dampener off — the app's guide illustration](/assets/how_to_tap.jpg)
 

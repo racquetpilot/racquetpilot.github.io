@@ -78,7 +78,7 @@ You need one reference point.
 2. **Measure again.** The next day, then about once a week, and your own curve appears.
 3. **Read it as percent of day one.** Absolute tension can be argued about; it depends on string, racquet, and method. The ratio between two measurements of the same racquet by the same method is a number nobody can argue with.
 
-The RacquetPilot app does this with a phone. Tap the strings, the microphone reads the vibration frequency, and the app shows an estimated current tension and the percent of day one. No gadget, no recording, no account. Private beta on iPhone and Android for now.
+The RacquetPilot app does this with a phone. Tap the strings, the microphone reads the vibration frequency, and the app shows an estimated current tension and the percent of day one. No gadget, no recording, no sign-in required. Private beta on iPhone and Android for now.
 
 ## Limits
 
