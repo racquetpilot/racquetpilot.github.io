@@ -31,7 +31,7 @@
 </header>
 <main class="wrap prose"><section class="block"><span class="lbl">Privacy</span>
 <h1>Privacy Policy / 개인정보 처리방침</h1>
-<p><strong>TensionPilot</strong> (beta)</p>
+<p><strong>TensionPilot</strong></p>
 <table>
 <thead>
 <tr>
@@ -42,7 +42,7 @@
 <tbody>
 <tr>
 <td>Effective / 시행일</td>
-<td><strong>2026-09-23</strong> (previous / 이전: 2026-09-15)</td>
+<td><strong>2026-12-17</strong> (previous / 이전: 2026-09-23)</td>
 </tr>
 <tr>
 <td>Operator / 운영자</td>
@@ -54,19 +54,25 @@
 </tr>
 <tr>
 <td>Contact / 문의</td>
-<td><strong>support@racquetpilot.com</strong></td>
+<td><strong><a href="mailto:support@racquetpilot.com">support@racquetpilot.com</a></strong></td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h1>English</h1>
 <h2>In one line</h2>
-<p><strong>Your measurements are sent to our server automatically.</strong> That is what taking
-part in the beta means. <strong>Your nickname and comments</strong> are sent only when you
-write them yourself.</p>
+<p><strong>Whether your measurements are sent to our server is your choice.</strong> Nothing is
+sent until you turn sharing on in <strong>Settings → Data &amp; privacy</strong> (9). <strong>In the
+beta, sending was the condition of taking part, so it was automatic</strong> — section
+1 below describes that beta. <strong>Your nickname and comments</strong> are sent only when
+you write them yourself.</p>
+<p><strong>Signing in is optional.</strong> If you do, you can upload a copy of your records to
+your account and bring them back on a new phone, and a subscription is paid
+through the store — both are separate from sending analysis data.</p>
 <hr />
 <h2>1. Sent automatically</h2>
-<p>Each time you finish a measurement:</p>
+<p>While sharing is on — automatic in the beta, your own choice in the released
+app (9) — each time you finish a measurement:</p>
 <table>
 <thead>
 <tr>
@@ -109,9 +115,10 @@ write them yourself.</p>
 </tr>
 </tbody>
 </table>
-<p>No accounts and no password logins. <strong>No third-party analytics tools, no ads,
-no cross-app tracking.</strong> We do analyse these records ourselves — that is what
-the beta is for (see 6).</p>
+<p><strong>There are no password logins</strong> — you sign in with Google or Apple only, and
+you can use the app without signing in at all (4b). <strong>No third-party analytics
+tools, no ads, no cross-app tracking.</strong> We do analyze these records ourselves —
+that is what the beta is for (see 6).</p>
 <p><strong>These records go to our own server and nowhere else.</strong> Beta builds reach your
 phone by a separate route — see 10.</p>
 <p>⚠️ On indoor courts with no signal it is <strong>held on your phone and sent later.</strong>
@@ -121,7 +128,9 @@ Nothing is shown on screen while it waits.</p>
 who already felt their strings were dead — and the answer to "when should I
 restring" would be skewed from the start.</p>
 <p>If you do not agree you cannot take part in the beta: <strong>collecting this data is
-what the beta is for.</strong> The public release will separate required from optional.</p>
+what the beta is for.</strong> In the released version <strong>you choose whether to send
+analysis data</strong> — you can turn it off at any time in Settings, and measuring,
+your records and backups keep working when you do.</p>
 <hr />
 <h2>2. Microphone</h2>
 <p>We measure <strong>only the frequency</strong> of the sound your stringbed makes when tapped.</p>
@@ -152,6 +161,10 @@ measured</strong> and any string name or gauge you typed in — <strong>not the 
 </ul>
 <p>We need it to put one person's measurements in order — without it we cannot
 compute "how much did it drop after three hours of play".</p>
+<p>When the app checks its device credential with our server — including when it
+uploads a record — we store <strong>the time this device was last used</strong> alongside
+that token. We update it <strong>at most once a day</strong> per device. It is used for one
+thing only: deciding which devices' data to delete after two years without use.</p>
 <blockquote>
 <p><strong>Changed on 2026-08-24.</strong> It used to be erased when you deleted the app.
 During the beta that turned one person reinstalling four times into four
@@ -201,14 +214,71 @@ table says both.</strong></p>
 <td>Customer names and job notes, if you use stringer mode</td>
 <td>❌ <strong>No</strong> — see 5b</td>
 </tr>
+<tr>
+<td>Subscription and free-month entitlement</td>
+<td>✅ <strong>Yes</strong> — we send transaction details to check what you can use (5d)</td>
+</tr>
 </tbody>
 </table>
+<p>If you sign in and tap <strong>Account backup</strong>, <strong>a copy</strong> of the records above also
+goes to your account — <strong>only when you tap</strong> (4b).</p>
 <p><strong>Deleting the app deletes everything on the phone.</strong> It does not delete what
 already reached our server — use Settings → withdraw consent, or write to us (9).</p>
 <h3>Backups you make yourself</h3>
+<p>The section below is about a backup file <strong>you export yourself</strong> — the copy
+uploaded to <strong>your account is in 4b</strong>, and they are two different things.</p>
 <p>If you export a backup file from the app, that file leaves the app's private
 storage and goes wherever you put it. <strong>It can contain customer names, and it is
 not encrypted.</strong> Where you keep it and who you send it to is your decision.</p>
+<hr />
+<h2>4b. Accounts and signing in</h2>
+<p><strong>Signing in is optional.</strong> Without it, measuring, your records and sending
+analysis data all work the same.</p>
+<p>Signing in does three things — it identifies your account, it brings your
+records back when you change phones, and it checks that <strong>the free first month
+is only given once.</strong></p>
+<table>
+<thead>
+<tr>
+<th>What we receive</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An account number</td>
+<td>A random number we generate. It says nothing about you</td>
+</tr>
+<tr>
+<td>A hash of your sign-in identifier</td>
+<td>We do not keep the identifier Google or Apple sends; we store one hash of it</td>
+</tr>
+<tr>
+<td>Which sign-in you used</td>
+<td>Google or Apple</td>
+</tr>
+</tbody>
+</table>
+<p><strong>We do not store your email address, name or photo.</strong> With Sign in with Apple
+we <strong>never ask for them</strong>, and when Google's response contains them we
+<strong>neither read nor store them.</strong> Apple's Hide My Email works the same way.</p>
+<p>We never merge accounts just because the email matches. To use both sign-ins
+for one account, link them yourself in Settings.</p>
+<h3>Account backup</h3>
+<p>This uploads <strong>a copy</strong> of your own racquets, jobs, readings and play log to
+your account — including the feelings and notes you wrote in the play log.
+Sign in with the same account on a new phone to bring them back.</p>
+<p><strong>It uploads only when you tap. Nothing is uploaded on its own.</strong></p>
+<p><strong>Customer racquets, customer names and job notes are not uploaded</strong> — they are
+not in this copy and they never reach our server (5b).</p>
+<p>While your account exists we keep <strong>the five most recent copies</strong>; beyond that
+the oldest copy is removed first. They are encrypted in transit and at rest.</p>
+<p><strong>This copy exists so we can give your records back.</strong> We do not use it for
+analysis, we do not send it to any AI, and it is separate from analysis consent.</p>
+<p>If you delete your account, we delete the account, <strong>every backup copy stored
+for it</strong>, and your sign-in links (9).</p>
+<p>Your phone's own backup (iCloud or Google) <strong>does not include this copy, the
+upload queue, subscription entitlements or the device number.</strong></p>
 <hr />
 <h2>5. When you tap "Send feedback"</h2>
 <p>Only then are your <strong>nickname and comments</strong> included.</p>
@@ -263,9 +333,10 @@ instead of tracking one racquet over time.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>The note field never leaves your phone.</strong> It exists so you can tell one
-racquet from another, and it is a place a customer's name could end up.
-It is not in what we send.</p>
+<p><strong>We never receive your job notes.</strong> The field exists so you can tell one
+racquet from another, and it is a place a customer's name could end up. It is
+not in what we send. It is, however, in a backup file you export yourself (4)
+and in your phone's own backup (iCloud or Google).</p>
 <h3>Customers — names stay here, we only get a number</h3>
 <p>If you use customer management, you can <strong>store customer names on this phone.</strong>
 Here is where each thing lives.</p>
@@ -359,6 +430,50 @@ twice than lose it: the racquet has already gone back to its owner.</p>
 rig. Each trial sends the string, the free length, the tension and the
 frequency. Nothing about you is attached.</p>
 <hr />
+<h2>5d. Subscriptions and payment</h2>
+<p>A subscription is <strong>optional</strong>. <strong>Measuring, your records and backups keep
+working without one.</strong></p>
+<p><strong>Payment is taken by the App Store or Google Play.</strong> The store is the seller;
+we <strong>never receive payment details such as your card number or billing
+address</strong> — we cannot see them.</p>
+<table>
+<thead>
+<tr>
+<th>What the store tells us</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which store, and the transaction number</td>
+<td>So the same transaction is not counted twice</td>
+</tr>
+<tr>
+<td>Which product (monthly or yearly), its state, when it is due to end, and whether it auto-renews</td>
+<td>To check what you can use right now</td>
+</tr>
+<tr>
+<td>The time we recorded it, and the account number recorded on that transaction</td>
+<td>To handle refunds and duplicate charges</td>
+</tr>
+</tbody>
+</table>
+<p>You cancel and request refunds <strong>in the store.</strong> It renews automatically at the
+same interval unless you cancel. <strong>Deleting your account does not cancel your
+subscription</strong> — cancel it in the store, or billing continues.</p>
+<p><strong>Your first month is free: no card is registered and nothing is charged
+automatically.</strong> When it ends you go back to the free features and <strong>none of
+your records are deleted.</strong> The free month is given once — to do that we keep
+one hash of your sign-in identifier and the time it was given (9).</p>
+<p>To give the first-year discount to one person only once, we keep a short mark
+when we check your eligibility. It holds a comparison value made from your
+Apple purchase receipt and one made from your account number, the time we
+checked, and a deadline — not the original numbers, not your Apple ID, and not
+your card.</p>
+<p>Transaction records are kept for <strong>five years after the transaction ends</strong> (8).
+They are kept apart from your racquets, measurements and play records, contain
+no name or email, and are used for nothing else.</p>
+<hr />
 <h2>6. What we use it for</h2>
 <table>
 <thead>
@@ -395,6 +510,15 @@ frequency. Nothing about you is attached.</p>
 loses per hour of play, and how that differs between racquets. Once it is a
 statistic it no longer says anything about you, and it is what makes the app
 able to answer "should I restring" for someone who has never measured before.</p>
+<p>Part of these statistics is visible to <strong>everyone</strong> inside the app, on the Setup
+ranking screen. The "people" count there adds up <strong>tester devices and shop
+customer numbers</strong>, and only product names, ranks and job counts are included.
+A tension value is included <strong>only when three or more different devices or shop
+customers recorded it</strong> — no names, nicknames, device tokens or customer
+numbers are included.</p>
+<p>You can see these statistics even if you did not consent to analytics. We do not
+vary the response per device — everyone gets the same file — and viewing the
+ranking does not change or add to your records.</p>
 <hr />
 <h2>7. Where it is stored</h2>
 <table>
@@ -424,6 +548,8 @@ able to answer "should I restring" for someone who has never measured before.</p
 </tbody>
 </table>
 <p>The storage is <strong>private</strong> and not reachable from outside.</p>
+<p>Your account, the backup copies uploaded to it, and the transaction ledger are
+kept <strong>in the same place.</strong></p>
 <blockquote>
 <p>The earlier version of this policy said the data "does not leave Korea."
 That was written as a permanent promise, and it should not have been: the
@@ -433,22 +559,127 @@ is that we no longer promise it can never move — we promise to ask you first.<
 </blockquote>
 <hr />
 <h2>8. How long</h2>
-<ul>
-<li>Up to <strong>one year</strong> after the beta ends</li>
-<li>After that we keep only a form that cannot be traced to anyone (device token,
-  nickname and comments removed), or delete it</li>
-<li><strong>If you ask us to delete it, we delete it immediately</strong> (section 9)</li>
-</ul>
+<p>These are the <strong>longest</strong> we keep each kind. <strong>If you ask us to delete
+something, we delete it then</strong>, whether or not the period has run out (9).
+They are periods <strong>we</strong> set, not periods required by law.</p>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analysis records</td>
+<td>Up to <strong>two years</strong> after your last upload; after that only in a form that cannot be traced to you, or deleted. <strong>What you sent during the beta is kept until one year after the beta ends, or two years, whichever comes first</strong></td>
+</tr>
+<tr>
+<td>Account backups</td>
+<td>While your account exists, <strong>the five most recent copies</strong>. If you delete your account, the copies go too</td>
+</tr>
+<tr>
+<td>Payment and refund records</td>
+<td><strong>Five years after the transaction ends</strong></td>
+</tr>
+<tr>
+<td>A mark that the free month was used</td>
+<td><strong>For as long as we offer the free month</strong></td>
+</tr>
+<tr>
+<td>First-year discount eligibility mark</td>
+<td>Until that account's first-year discount deadline (about one month at most). After that we no longer use it to decide a discount</td>
+</tr>
+<tr>
+<td>Sealed value for releasing your Apple sign-in</td>
+<td>Until it is released, or <strong>up to 30 days</strong> if it does not finish</td>
+</tr>
+<tr>
+<td>A record that a release did not finish</td>
+<td><strong>Until the release is confirmed</strong></td>
+</tr>
+<tr>
+<td>Operational logs</td>
+<td><strong>90 days.</strong> We do not write log entries ourselves, but if an unexpected error occurs the storage path appears in the log, and <strong>it can contain an account number or a device number.</strong></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>9. Withdrawing consent and deletion</h2>
 <h3>In the app (immediate)</h3>
-<pre><code>Settings (⚙) → Withdraw and delete my data
-</code></pre>
-<p>This deletes what reached our server, along with anything still waiting to be
-sent. Sending stops and the app returns to the consent screen.</p>
+<p>The app has <strong>two separate items.</strong></p>
+<table>
+<thead>
+<tr>
+<th>What you tap</th>
+<th>What it deletes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Settings → <strong>Data &amp; privacy</strong> → <strong>Delete all my data on the server</strong></td>
+<td>The analysis records this phone sent, participation registration, shop links, and this phone's device number. Anything still waiting to be sent goes too, and sending stops</td>
+</tr>
+<tr>
+<td>Settings → <strong>Account &amp; backup</strong> → <strong>Delete account</strong></td>
+<td>Your account, every backup copy stored for it, and your sign-in links</td>
+</tr>
+</tbody>
+</table>
+<p>Neither item deletes the records on your phone. Conversely, <strong>deleting the app
+does not delete the analysis records you already sent</strong> — use the first item
+above first.</p>
+<h3>What stays after deletion</h3>
+<p>There are five places where we cannot say "everything is gone." All of them are
+kept <strong>apart</strong> from your racquets, measurements and play records, contain no
+name or email, and are used for nothing else.</p>
+<table>
+<thead>
+<tr>
+<th>What stays</th>
+<th>What it holds</th>
+<th>How long</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Payment and refund records</td>
+<td>The store transaction number, its state and time, and <strong>the account number recorded on that transaction</strong></td>
+<td>Five years after the transaction ends. If a later record arrives, such as a refund, the five years run from that record</td>
+</tr>
+<tr>
+<td>A mark that the free month was used</td>
+<td>One hash of your sign-in identifier, and the time it was given</td>
+<td>For as long as we offer the free month</td>
+</tr>
+<tr>
+<td>A minimal record with a shop (only if you ever linked to one)</td>
+<td>The customer number and nickname that shop uses, eight characters of a hash of your device number, and when the link was made and ended</td>
+<td>It is that shop's record — it holds none of your measurements or analysis records</td>
+</tr>
+<tr>
+<td>A record that an Apple release did not finish (only then)</td>
+<td>One account number and the time</td>
+<td>Until the release is confirmed</td>
+</tr>
+<tr>
+<td>First-year discount eligibility mark</td>
+<td>A comparison value made from your Apple purchase receipt and one made from your account number, the time we checked, and a deadline</td>
+<td>Until that account's first-year discount deadline (about one month at most). <strong>It stays until its deadline even after you delete your account.</strong> It can no longer be traced back to an account, but the same Apple purchase account cannot get the discount again while it lasts</td>
+</tr>
+</tbody>
+</table>
+<p>The account number stays on that transaction after you delete the account, and
+<strong>changes to your new account number</strong> if you sign in again with the same
+login. The free month is given once, so signing up again does not start a new
+one.</p>
+<p><strong>Deleting your account does not cancel your subscription.</strong> You cancel that in
+the store; otherwise billing continues (5d).</p>
 <h3>By email</h3>
-<p><strong>support@racquetpilot.com</strong> — we will find and delete your data. Telling us
+<p><strong><a href="mailto:support@racquetpilot.com">support@racquetpilot.com</a></strong> — we will find and delete your data. Telling us
 your nickname or roughly when you sent it makes it faster.</p>
+<h3>Without the app</h3>
+<p>You can also request deletion at <strong><a href="https://racquetpilot.com/en/delete/">racquetpilot.com/en/delete</a></strong>.</p>
 <h3>Other rights</h3>
 <p>You may request access, correction, deletion, or suspension of processing
 (Korea's Personal Information Protection Act, articles 35–37). We respond
@@ -482,11 +713,16 @@ agreed to.)</p>
 <h2>---</h2>
 <h1>한국어</h1>
 <h2>한 줄 요약</h2>
-<p><strong>측정 기록은 저희 서버로 자동 전송됩니다.</strong> 그게 베타 참여의 내용입니다.
+<p><strong>측정 기록을 저희 서버로 보낼지는 직접 고르십니다.</strong> <strong>설정 → 데이터 · 개인정보</strong>에서
+켜기 전에는 아무것도 보내지 않습니다 (9번). <strong>베타에서는 전송이 참여 조건이라 자동으로
+전송됐습니다</strong> — 아래 1번은 그 베타 기준입니다.
 <strong>닉네임과 의견은 직접 쓰실 때만</strong> 전달됩니다.</p>
+<p>로그인은 <strong>선택</strong>입니다. 하시면 기록 사본을 계정에 올려 새 휴대폰에서 되돌릴 수 있고,
+구독은 스토어에서 결제됩니다 — 둘 다 분석 전송과는 별개입니다.</p>
 <hr />
 <h2>1. 자동으로 전송되는 것</h2>
-<p>측정을 마칠 때마다 아래가 저희 서버로 전송됩니다.</p>
+<p><strong>공유가 켜져 있는 동안</strong> 측정을 마칠 때마다 아래가 저희 서버로 전송됩니다 —
+베타에서는 자동이고, 정식판에서는 직접 고르십니다 (9번).</p>
 <table>
 <thead>
 <tr>
@@ -529,7 +765,8 @@ agreed to.)</p>
 </tr>
 </tbody>
 </table>
-<p>계정도 비밀번호 로그인도 없습니다. <strong>제3자 분석 도구도, 광고도, 앱 밖을 따라다니는
+<p><strong>비밀번호 로그인은 없습니다</strong> — 로그인은 Google·Apple 로만 하고, 로그인하지 않아도
+앱을 쓰실 수 있습니다 (4b번). <strong>제3자 분석 도구도, 광고도, 앱 밖을 따라다니는
 추적도 쓰지 않습니다.</strong> 다만 <strong>이 기록을 저희가 직접 분석합니다</strong> — 그게 베타의
 목적입니다 (6번 참고).</p>
 <p><strong>이 기록은 저희 서버로만 가고 다른 곳으로는 가지 않습니다.</strong> 베타 앱이 휴대폰에
@@ -541,7 +778,8 @@ agreed to.)</p>
 "언제 갈아야 하나"의 답이 처음부터 한쪽으로 기울어요. 정확한 앱을 만들려면
 편향 없는 기록이 필요합니다.</p>
 <p>동의하지 않으시면 베타에 참여하실 수 없습니다. <strong>데이터를 모으는 것이
-베타의 목적</strong>이기 때문입니다. 정식 출시 버전에서는 필수와 선택을 나눌 예정입니다.</p>
+베타의 목적</strong>이기 때문입니다. 정식판에서는 <strong>분석에 보내는 것을 고르실 수
+있습니다</strong> — 설정에서 언제든 끄실 수 있고, 끄셔도 측정·기록·백업은 그대로 됩니다.</p>
 <hr />
 <h2>2. 마이크</h2>
 <p>스트링을 두드릴 때 나는 소리의 <strong>주파수만</strong> 잽니다.</p>
@@ -571,6 +809,9 @@ agreed to.)</p>
 </ul>
 <p>한 분의 측정을 순서대로 잇는 데 필요합니다. 이게 없으면 "세 시간 치고 나서
 얼마나 빠졌나"를 계산할 수 없습니다.</p>
+<p>앱이 서버에 기기 자격을 확인할 때(기록을 보낼 때도 함께), 그 토큰에 <strong>마지막으로
+쓰신 시각</strong>을 적어 둡니다. 같은 기기에 대해 <strong>하루에 한 번까지만</strong> 고쳐 씁니다.
+쓰는 곳은 하나입니다 — 2년 넘게 쓰이지 않은 기기의 자료를 지우는 기준.</p>
 <blockquote>
 <p><strong>2026-08-24 변경.</strong> 예전에는 앱을 지우면 함께 사라졌습니다. 그런데 베타에서
 한 사람이 네 번 재설치한 것이 <strong>서로 다른 테스터 네 명</strong>으로 잡혔고, 그러면
@@ -618,14 +859,68 @@ agreed to.)</p>
 <td>손님 이름·작업 메모 (스트링어 모드)</td>
 <td>❌ <strong>안 옵니다</strong> — 5b번</td>
 </tr>
+<tr>
+<td>구독·무료 이용 자격</td>
+<td>✅ <strong>네</strong> — 쓰실 수 있는지 확인하려고 거래 정보를 보냅니다 (5d번)</td>
+</tr>
 </tbody>
 </table>
+<p>로그인하고 <strong>계정 백업</strong>을 누르시면 위 기록의 <strong>사본</strong>이 계정으로도 올라갑니다 —
+<strong>누르실 때만</strong>입니다 (4b번).</p>
 <p><strong>앱을 삭제하면 휴대폰 안의 것은 전부 지워집니다.</strong> 이미 저희 서버에 온 것은 지워지지
 않습니다 — 설정 → 동의 철회를 쓰시거나 저희에게 연락 주세요 (9번).</p>
 <h3>직접 만드신 백업 파일</h3>
+<p>아래는 회원님이 <strong>파일로 내보내신</strong> 백업입니다 — <strong>계정에 올리는 사본은 4b번</strong>이고,
+둘은 다른 것입니다.</p>
 <p>앱에서 백업 파일을 내보내시면 그 파일은 앱 전용 저장 공간을 벗어나 두신 곳으로 갑니다.
 <strong>손님 이름이 들어 있을 수 있고, 암호화되어 있지 않습니다.</strong> 어디에 두실지·누구에게
 보내실지는 회원님의 결정입니다.</p>
+<hr />
+<h2>4b. 계정과 로그인</h2>
+<p>로그인은 <strong>선택</strong>입니다. 하지 않으셔도 측정·기록·분석 전송은 그대로 됩니다.</p>
+<p>로그인은 세 가지에 씁니다 — 회원 식별, 휴대폰을 바꿀 때 기록을 되돌리는 것,
+그리고 <strong>첫 한 달 무료 이용이 한 번만 가도록</strong> 확인하는 것.</p>
+<table>
+<thead>
+<tr>
+<th>받는 것</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>계정 번호</td>
+<td>저희가 만드는 임의의 번호입니다. 회원님에 대해 아무것도 말하지 않습니다</td>
+</tr>
+<tr>
+<td>로그인 식별자의 해시</td>
+<td>Google·Apple 이 보내 준 식별자를 그대로 두지 않고 해시 한 줄로 바꿔 둡니다</td>
+</tr>
+<tr>
+<td>어느 로그인으로 들어오셨는지</td>
+<td>Google 인지 Apple 인지</td>
+</tr>
+</tbody>
+</table>
+<p><strong>이메일 주소·이름·사진은 저장하지 않습니다.</strong> Apple 로그인에서는 <strong>애초에 요청하지
+않고</strong>, Google 쪽 응답에 들어 있어도 <strong>읽지도 저장하지도 않습니다.</strong> Apple 의
+「이메일 가리기」를 쓰셔도 그대로 됩니다.</p>
+<p>같은 이메일이라도 저희가 알아서 계정을 합치지는 않습니다. 두 로그인을 한 계정으로
+쓰시려면 설정에서 직접 연결해 주세요.</p>
+<h3>계정 백업</h3>
+<p>내 라켓·작업·측정·플레이 기록을 계정에 <strong>사본으로</strong> 올립니다. 플레이 기록에 적으신
+느낌과 메모도 함께 올라갑니다. 새 휴대폰에서 같은 계정으로 로그인하면 되돌릴 수
+있습니다.</p>
+<p><strong>누르실 때만 올라갑니다. 저절로 올라가는 일은 없습니다.</strong></p>
+<p><strong>손님 라켓·손님 이름·작업 메모는 올라가지 않습니다</strong> — 이 사본에 들어가지 않고,
+저희 서버로도 가지 않습니다 (5b번).</p>
+<p>사본은 <strong>계정이 있는 동안 최신 5개</strong>까지 두고, 넘으면 가장 오래된 사본부터
+지워집니다. 오가는 길과 보관 모두 암호화합니다.</p>
+<p>이 사본은 <strong>되돌려 드리기 위한 것</strong>입니다. 분석에 쓰지 않고, AI 에 보내지 않으며,
+분석 동의와도 별개입니다.</p>
+<p>계정을 지우면 계정과 <strong>계정에 올린 백업 사본 전부</strong>, 로그인 연결을 지웁니다 (9번).</p>
+<p>휴대폰 자체 백업(iCloud·Google)에는 <strong>이 사본·전송 대기열·구독 자격·기기 번호가
+들어가지 않습니다.</strong></p>
 <hr />
 <h2>5. 「피드백 보내기」를 누르면</h2>
 <p>이때만 <strong>닉네임과 의견</strong>이 함께 전달됩니다.</p>
@@ -680,8 +975,10 @@ agreed to.)</p>
 </tr>
 </tbody>
 </table>
-<p><strong>메모 칸은 이 폰을 벗어나지 않습니다.</strong> 라켓을 구분하시라고 둔 칸이고,
-손님 이름이 들어갈 수 있는 자리입니다. 저희가 받는 것에 들어 있지 않습니다.</p>
+<p><strong>작업 메모는 저희에게 오지 않습니다.</strong> 라켓을 구분하시라고 둔 칸이고,
+손님 이름이 들어갈 수 있는 자리입니다. 저희가 받는 것에 들어 있지 않습니다.
+다만 직접 내보내신 백업 파일(4번)과 휴대폰 자체 백업(iCloud·Google)에는
+함께 들어갑니다.</p>
 <h3>손님 정보 — 이름은 폰에, 저희에게는 번호만</h3>
 <p>고객 관리를 쓰시면 <strong>손님 이름을 이 폰에 저장하실 수 있습니다.</strong> 그때
 무엇이 어디에 사는지는 이렇습니다.</p>
@@ -773,6 +1070,44 @@ agreed to.)</p>
 경우입니다. 한 번 잴 때마다 스트링·길이·장력·주파수가 전송됩니다.
 본인에 대한 정보는 함께 가지 않습니다.</p>
 <hr />
+<h2>5d. 구독과 결제</h2>
+<p>구독은 <strong>선택</strong>입니다. <strong>구독하지 않아도 측정·기록·백업은 계속 쓰십니다.</strong></p>
+<p><strong>결제는 App Store 또는 Google Play 가 받습니다.</strong> 판매자는 스토어이고, 저희는
+<strong>카드 번호·청구 주소 같은 결제 수단 정보를 받지 않습니다</strong> — 볼 수도 없습니다.</p>
+<table>
+<thead>
+<tr>
+<th>스토어에서 받는 것</th>
+<th>왜 받나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>어느 스토어인지와 거래 번호</td>
+<td>같은 거래를 두 번 세지 않기 위해</td>
+</tr>
+<tr>
+<td>어떤 상품인지(월·연) · 상태 · 종료 예정 시각 · 자동 갱신 여부</td>
+<td>지금 쓰실 수 있는지 확인하기 위해</td>
+</tr>
+<tr>
+<td>저희가 적은 시각과, 그 거래에 적힌 계정 번호</td>
+<td>환불·중복 청구를 확인하기 위해</td>
+</tr>
+</tbody>
+</table>
+<p>해지와 환불은 <strong>스토어에서</strong> 하십니다. 해지하지 않으면 같은 주기로 자동 갱신됩니다.
+<strong>계정을 지워도 구독은 해지되지 않습니다</strong> — 스토어에서 해지해 주세요. 그대로 두면
+계속 청구됩니다.</p>
+<p><strong>첫 한 달은 무료이고, 카드 등록도 자동 결제도 없습니다.</strong> 기간이 끝나면 무료 범위로
+돌아가고 <strong>기록은 하나도 지워지지 않습니다.</strong> 무료 이용은 <strong>한 번</strong>입니다 — 이를
+위해 로그인 식별자의 해시 하나와 받은 시각이 남습니다 (9번).</p>
+<p>첫해 할인을 한 사람에게 한 번만 드리려고, 할인 자격을 확인하면 그 사실을 짧게 표시해
+둡니다. 남는 것은 Apple 구매 확인값과 계정 번호를 각각 대조용 값으로 바꾼 것, 확인한
+시각, 그리고 기한뿐입니다 — 원래 번호나 Apple ID, 카드 정보는 들어가지 않습니다.</p>
+<p>거래 기록은 <strong>거래가 끝난 뒤 5년</strong> 보관합니다 (8번). 라켓·측정·플레이 기록과 분리해
+두고, 이름·이메일은 들어 있지 않으며 다른 데 쓰지 않습니다.</p>
+<hr />
 <h2>6. 어디에 쓰나</h2>
 <table>
 <thead>
@@ -809,6 +1144,13 @@ agreed to.)</p>
 텐션을 얼마나 잃는지, 그게 라켓에 따라 어떻게 다른지 같은 것입니다. 통계가
 되고 나면 그 값은 더 이상 회원님에 대해 아무것도 말하지 않고, 한 번도 재 본
 적 없는 사람에게 "갈아야 하나"를 답해 줄 수 있게 하는 것이 바로 이 값입니다.</p>
+<p>이 통계의 일부는 앱 안 「세팅 랭킹」에서 <strong>모든 사용자에게 보입니다.</strong> 거기 적히는
+「사람 수」는 <strong>테스터 기기와 샵 손님 번호를 함께 센 것</strong>이고, 제품 이름·순위·사용
+횟수만 싣습니다. 텐션 값은 <strong>그 값을 적은 기기·손님이 서로 다른 셋 이상일 때만</strong>
+싣습니다 — 이름·별칭·기기 토큰·손님 번호는 들어가지 않습니다.</p>
+<p>분석에 동의하지 않으셔도 이 집계는 보실 수 있습니다. 저희는 그 요청으로 응답을
+가르지 않고(모두 같은 파일을 받습니다), 랭킹을 보신 것만으로 회원님의 기록이
+바뀌거나 늘어나지 않습니다.</p>
 <hr />
 <h2>7. 어디에 보관하나</h2>
 <table>
@@ -838,6 +1180,7 @@ agreed to.)</p>
 </tbody>
 </table>
 <p>저장소는 <strong>비공개</strong>이며 외부에서 직접 접근할 수 없습니다.</p>
+<p>계정, 계정에 올린 백업 사본, 거래 장부도 <strong>같은 곳에</strong> 둡니다.</p>
 <blockquote>
 <p>이전 판에는 국외 이전이 <strong>"없습니다. 데이터가 한국을 벗어나지 않습니다"</strong> 라고
 적혀 있었습니다. 영구적인 약속처럼 쓴 것인데, 그렇게 쓰지 말았어야 했습니다 —
@@ -847,22 +1190,122 @@ agreed to.)</p>
 </blockquote>
 <hr />
 <h2>8. 얼마나 보관하나</h2>
-<ul>
-<li>베타 종료 후 <strong>1년</strong>까지</li>
-<li>그 뒤에는 <strong>누구 것인지 알 수 없는 형태</strong>(기기 토큰·닉네임·자유 의견 제거)로만
-  남기거나 폐기합니다</li>
-<li><strong>삭제를 요청하시면 그 즉시</strong> 지웁니다 (9번)</li>
-</ul>
+<p>아래는 종류별 <strong>보관 상한</strong>입니다. 기간이 남아 있어도 <strong>삭제를 요청하시면 그때</strong>
+지웁니다 (9번). 법에서 정한 기간이 아니라 <strong>저희가 정한 운영 기간</strong>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>자료</th>
+<th>얼마나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>분석 기록</td>
+<td>마지막으로 보내신 날부터 <strong>최대 2년</strong>. 그 뒤에는 누구 것인지 알 수 없는 형태로만 남기거나 지웁니다. <strong>베타 때 보내 주신 것은 베타가 끝나고 1년까지이고, 2년이 먼저 오면 그때 지웁니다</strong></td>
+</tr>
+<tr>
+<td>계정 백업</td>
+<td>계정이 있는 동안 <strong>최신 5개</strong>. 계정을 지우면 사본도 전부 지웁니다</td>
+</tr>
+<tr>
+<td>결제·환불 기록</td>
+<td><strong>거래가 끝난 뒤 5년</strong></td>
+</tr>
+<tr>
+<td>무료 이용 표시</td>
+<td><strong>무료 이용을 제공하는 동안</strong></td>
+</tr>
+<tr>
+<td>첫해 할인 자격 표시</td>
+<td>그 계정의 첫해 할인 마감까지 (최대 약 한 달). 기한이 지나면 할인 판정에 쓰지 않습니다</td>
+</tr>
+<tr>
+<td>Apple 로그인 해제용 봉인값</td>
+<td>해제될 때까지, 끝나지 않으면 <strong>최대 30일</strong></td>
+</tr>
+<tr>
+<td>해제가 끝나지 않은 기록</td>
+<td><strong>해제가 확인될 때까지</strong></td>
+</tr>
+<tr>
+<td>운영 로그</td>
+<td><strong>90일.</strong> 저희가 따로 기록을 찍지는 않지만, 예상 못 한 오류가 생기면 저장 위치 이름이 로그에 남고 <strong>거기에 계정 번호·기기 번호가 들어갈 수 있습니다.</strong></td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>9. 동의 철회 · 삭제 요청</h2>
 <h3>앱 안에서 (즉시)</h3>
-<pre><code>설정(⚙) → 동의 철회 · 데이터 삭제
-</code></pre>
-<p>누르면 <strong>서버에 보낸 기록이 지워지고</strong>, 아직 못 보낸 것도 함께 사라집니다.
-그 뒤로는 전송이 멈추고 앱은 동의 화면으로 돌아갑니다.</p>
+<p>앱에는 <strong>두 항목이 따로</strong> 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>누르는 곳</th>
+<th>지워지는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>설정 → <strong>데이터 · 개인정보</strong> → <strong>서버의 내 자료 모두 지우기</strong></td>
+<td>이 휴대폰이 보낸 분석 기록, 참여 등록, 샵 연결, 이 휴대폰의 기기 번호. 아직 못 보낸 것도 함께 사라지고 전송이 멈춥니다</td>
+</tr>
+<tr>
+<td>설정 → <strong>계정 · 백업</strong> → <strong>계정 삭제</strong></td>
+<td>계정, 계정에 올린 백업 사본 전부, 로그인 연결</td>
+</tr>
+</tbody>
+</table>
+<p>휴대폰 안의 기록은 이 두 항목으로 지워지지 않습니다. 반대로 <strong>앱만 지우면 이미
+보내신 분석 기록은 지워지지 않습니다</strong> — 위 첫 항목을 먼저 눌러 주세요.</p>
+<h3>지워도 남는 것</h3>
+<p>「모두 지웠다」고 말씀드릴 수 없는 자리가 다섯 있습니다. 전부 라켓·측정·플레이 기록과
+<strong>분리해</strong> 두고, 이름·이메일은 들어 있지 않으며 다른 데 쓰지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>남는 것</th>
+<th>무엇이 남나</th>
+<th>얼마나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>결제·환불 기록</td>
+<td>스토어 거래 번호·상태·시각과 <strong>그 거래에 적힌 계정 번호</strong></td>
+<td>거래가 끝난 뒤 5년. 환불처럼 늦게 오는 기록이 있으면 그 기록부터 5년</td>
+</tr>
+<tr>
+<td>무료 이용을 받으셨다는 표시</td>
+<td>로그인 식별자의 해시 하나와 받은 시각</td>
+<td>무료 이용을 제공하는 동안</td>
+</tr>
+<tr>
+<td>샵에 남는 최소 기록 (샵과 연결한 적이 있을 때만)</td>
+<td>샵이 쓰는 손님 번호와 별칭, 기기 번호를 줄인 해시 8자, 연결·해제 시각</td>
+<td>샵 쪽 기록입니다 — 측정값·분석 기록은 들어 있지 않습니다</td>
+</tr>
+<tr>
+<td>Apple 연결 해제가 끝나지 않은 기록 (그때만)</td>
+<td>계정 번호 하나와 시각</td>
+<td>해제가 확인될 때까지</td>
+</tr>
+<tr>
+<td>첫해 할인 자격 표시</td>
+<td>Apple 구매 확인값과 계정 번호를 각각 대조용 값으로 바꾼 것, 확인한 시각, 기한</td>
+<td>그 계정의 첫해 할인 마감까지 (최대 약 한 달). <strong>계정을 지워도 기한까지 남습니다.</strong> 계정 쪽으로는 되짚을 수 없지만, 같은 Apple 구매 계정으로는 그 기한 동안 할인을 다시 받지 못합니다</td>
+</tr>
+</tbody>
+</table>
+<p>계정 번호는 계정을 지운 뒤에도 그 거래에 남고, 같은 로그인으로 <strong>다시 가입하시면 새
+계정 번호로</strong> 바뀝니다. 무료 이용은 한 번이라 다시 가입하셔도 새로 생기지 않습니다.</p>
+<p><strong>계정을 지워도 구독은 해지되지 않습니다.</strong> 해지는 스토어에서 하셔야 하고, 그대로
+두면 계속 청구됩니다 (5d번).</p>
 <h3>메일로</h3>
-<p><strong>support@racquetpilot.com</strong> 으로 연락 주시면 찾아서 지워 드립니다.
+<p><strong><a href="mailto:support@racquetpilot.com">support@racquetpilot.com</a></strong> 으로 연락 주시면 찾아서 지워 드립니다.
 닉네임이나 보낸 시각을 알려주시면 빠릅니다.</p>
+<h3>앱 없이</h3>
+<p><strong><a href="https://racquetpilot.com/delete/">racquetpilot.com/delete</a></strong> 에서도 삭제를 <strong>요청</strong>하실 수 있습니다.</p>
 <h3>그 밖의 권리</h3>
 <p>열람·정정·삭제·처리정지를 요구하실 수 있습니다 (개인정보보호법 §35~37).
 위 메일로 요청하시면 <strong>10일 이내</strong>에 처리하고 결과를 알려 드립니다.</p>

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계정 삭제 요청 · TensionPilot</title>
+<meta name="description" content="TensionPilot 계정과 계정 백업의 삭제를 앱 없이 요청하는 방법 — 지워지는 것과 남는 것, 본인 확인, 처리 순서">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://racquetpilot.com/delete/">
+<link rel="alternate" hreflang="ko" href="https://racquetpilot.com/delete/">
+<link rel="alternate" hreflang="en" href="https://racquetpilot.com/en/delete/">
+<link rel="alternate" hreflang="x-default" href="https://racquetpilot.com/en/delete/">
+<link rel="icon" href="/assets/icon512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+/* 웹 계정 삭제 확인 상자 — 설정값이 없으면 열리지 않는다 */
+.wd{margin:16px 0 18px}
+.wd h3{margin-top:0}
+.wd ul{margin:8px 0}
+.wd-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.wd [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav class="nav">
+    <a class="logo" href="/"><img src="/assets/logo.png" alt="">RacquetPilot</a>
+    <button class="burger" aria-label="메뉴" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <ul><li><a href="/#app">TensionPilot</a></li><li><a href="/learn/">스트링 이야기</a></li><li><a href="/lab/">실험실</a></li><li><a href="/strings/">스트링</a></li><li><a href="/support/">지원</a></li><li><a class="lang" href="/en/delete/" data-lang-switch="en" hreflang="en">EN</a></li></ul>
+    <a class="btn small primary" href="/beta/">베타 신청</a>
+  </nav>
+</header>
+
+<main class="wrap prose">
+  <section class="block">
+    <span class="lbl">Account deletion</span>
+    <h1>TensionPilot 계정 삭제 요청</h1>
+    <p><b>TensionPilot</b> 앱(개발 <b>RacquetPilot LLC</b>)에서 Google 또는 Apple 로 로그인해 만든 계정을 지우는 방법이에요. 앱이 없어도 이 페이지에서 요청할 수 있어요.</p>
+    <p lang="en">In English: <a href="/en/delete/" data-lang-switch="en" hreflang="en">Delete your TensionPilot account</a></p>
+
+    <h2>앱에서 지우기</h2>
+    <p>앱 안에서 계정을 지우실 수 있어요. 설정 → 계정 · 백업 → 계정 삭제.</p>
+    <ul>
+      <li>본인 확인을 위해 다시 로그인한 뒤 지워요.</li>
+      <li>중간에 연결이 끊기면 다음에 같은 자리에서 이어서 지워요. 계정과 계정 백업 사본을 다 지우기 전에는 「지웠다」고 표시하지 않아요.</li>
+    </ul>
+
+    <h2>앱 없이 지우기</h2>
+    <p>저희는 이메일 주소를 보관하지 않아요. 그래서 메일 주소만으로는 어느 계정인지 알 수 없고, 신분증 같은 서류를 받아도 찾을 수 없어요. 계정을 지우려면 같은 Google·Apple 로그인을 한 번 통과해 주셔야 해요.</p>
+    <div id="web-delete" class="limit wd" hidden>
+      <div data-state="begin">
+        <h3 tabindex="-1">이 페이지에서 지우기</h3>
+        <p>가입할 때 쓰신 Google 또는 Apple 로 로그인해 본인 확인을 해요. 지울 범위를 먼저 보여 드리고, 「계정 삭제」를 누르셔야 지워져요. 로그인만으로는 아무것도 지워지지 않고, 새 계정도 만들어지지 않아요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">본인 확인 시작</button></div>
+      </div>
+      <div data-state="choose" hidden>
+        <h3 tabindex="-1">가입할 때 쓰신 로그인을 골라 주세요</h3>
+        <p>확인 시간이 정해져 있어요. 시간이 지나면 처음부터 다시 해요.</p>
+        <div class="wd-row" data-providers data-apple="Apple로 계속"></div>
+        <div class="wd-row"><button type="button" class="btn secondary small" data-act="cancel">취소</button></div>
+      </div>
+      <div data-state="busy" hidden><h3 tabindex="-1">확인하고 있어요…</h3></div>
+      <div data-state="active" hidden>
+        <h3 tabindex="-1">이 계정을 지울까요?</h3>
+        <ul>
+          <li>로그인: <b data-slot="providers"></b></li>
+          <li>계정 백업 사본 <b data-slot="backups"></b>개 — 모두 지워요</li>
+        </ul>
+        <p data-slot="subs" hidden><b>자동 갱신 중인 구독이 있어요.</b> 계정을 지워도 구독은 해지되지 않고 계속 청구돼요. 스토어에서 따로 해지해 주세요 — <span data-sub="apple">iPhone: <a href="https://apps.apple.com/account/subscriptions">App Store 구독 관리</a></span> <span data-sub="google">Android: <a href="https://play.google.com/store/account/subscriptions">Google Play 구독</a></span></p>
+        <p>남는 정보가 있어요 — <a href="#what-stays">무엇이 지워지고 무엇이 남나요</a>. 지우면 되돌릴 수 없어요. 오래 두시면 처음부터 다시 해요.</p>
+        <div class="wd-row"><button type="button" class="btn" data-act="confirm">계정 삭제</button><button type="button" class="btn secondary" data-act="cancel">취소</button></div>
+      </div>
+      <div data-state="resume" hidden>
+        <h3 tabindex="-1">전에 시작한 삭제가 아직 끝나지 않았어요</h3>
+        <p>「이어서 삭제」를 누르면 남은 부분을 이어서 지워요.</p>
+        <div class="wd-row"><button type="button" class="btn" data-act="confirm">이어서 삭제</button><button type="button" class="btn secondary" data-act="cancel">취소</button></div>
+      </div>
+      <div data-state="deleted" hidden>
+        <h3 tabindex="-1">계정을 지웠어요</h3>
+        <p>이 계정과 계정 백업 사본을 지웠어요. 남는 정보는 아래 표와 같아요. 구독은 스토어에서 따로 해지해 주세요. 휴대폰 안의 기록은 앱을 지우거나 앱 안에서 지워 주세요.</p>
+        <p data-note="apple" hidden><b>다만 Apple 연결 해제는 확인되지 않았어요.</b> 「Apple로 로그인」을 쓴 앱 목록에서 직접 중지하실 수 있어요 — Apple 계정 설정이나 <a href="https://appleid.apple.com/">appleid.apple.com</a> 에서 찾으실 수 있어요. 이 경우에는 남는 것이 하나 더 있어요 — Apple 해제를 끝내지 못했다는 기록(계정 번호 하나와 시각)이에요. 이 안내는 그 기록이 있는 동안만 나와요.</p>
+      </div>
+      <div data-state="pending" hidden>
+        <h3 tabindex="-1">삭제를 접수했어요 — 아직 끝나지 않았어요</h3>
+        <p>일부 정리가 아직 끝나지 않았어요. 완료된 것이 아니에요. 「상태 다시 확인」을 누르면 남은 부분을 이어서 진행하고 결과를 알려 드려요.</p>
+        <p data-note="still" hidden><b>아직 진행 중이에요.</b> 잠시 뒤 다시 눌러 주세요.</p>
+        <p data-note="offline" hidden><b>연결되지 않았어요.</b> 잠시 뒤 다시 눌러 주세요.</p>
+        <p>이 탭을 닫으면 이 페이지가 확인 값을 잊어요. 그때는 여기서 다시 본인 확인하시면 같은 삭제를 이어서 볼 수 있어요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="status">상태 다시 확인</button></div>
+      </div>
+      <div data-state="unknown" hidden>
+        <h3 tabindex="-1">지금은 상태를 확인할 수 없어요</h3>
+        <p>지워졌다는 뜻이 아니에요. 다시 본인 확인하시면 진행 중인 삭제를 이어 가요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">다시 본인 확인</button></div>
+      </div>
+      <div data-state="no-account" hidden>
+        <h3 tabindex="-1">이 로그인으로 연결된 계정이 없어요</h3>
+        <p>이미 지워졌거나, 이 로그인으로 가입한 적이 없어요. 아무것도 새로 만들지 않았어요. 다른 쪽(Google·Apple)으로 가입하셨다면 그쪽으로 확인해 주세요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">다른 로그인으로 확인</button></div>
+      </div>
+      <div data-state="rejected" hidden>
+        <h3 tabindex="-1">본인 확인을 마치지 못했어요</h3>
+        <p>로그인이 받아들여지지 않았거나 확인 시간이 지났어요. 아무것도 지우지 않았어요. 처음부터 다시 해 주세요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">처음부터</button></div>
+      </div>
+      <div data-state="changed" hidden>
+        <h3 tabindex="-1">확인한 뒤 계정이 바뀌었어요</h3>
+        <p>본인 확인 뒤 같은 로그인으로 새 계정이 만들어졌어요. 지우지 않았어요. 처음부터 다시 확인해 주세요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">처음부터</button></div>
+      </div>
+      <div data-state="error" hidden>
+        <h3 tabindex="-1">지금은 이 페이지에서 진행할 수 없어요</h3>
+        <p>연결되지 않았어요. 아무것도 지우지 않았어요. 잠시 뒤 다시 해 보시거나 아래 메일로 요청해 주세요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">다시 시도</button></div>
+      </div>
+      <div data-state="unsure" hidden>
+        <h3 tabindex="-1">결과를 확인하지 못했어요</h3>
+        <p>요청이 끝까지 오가지 않아 지워졌는지 알 수 없어요. 지워졌다고 보지 마세요. 다시 본인 확인하시면 지금 상태를 이어서 확인해요.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">다시 본인 확인</button></div>
+      </div>
+    </div>
+    <p>가장 빠른 길은 앱을 다시 설치해 같은 계정으로 로그인하신 뒤, 설정에서 계정 삭제를 누르는 거예요. 앱을 다시 설치하기 어려우시면 아래 메일로 요청해 주세요 — 사람이 읽고, 확인하실 곳을 답장으로 안내해요. 메일을 보낸 것만으로 삭제가 끝나지는 않아요.</p>
+
+    <h3>메일로 요청하기</h3>
+    <p>아래 버튼을 누르면 제목과 내용이 채워진 메일이 열려요. 메일 앱이 열리지 않으면 <b>support@racquetpilot.com</b> 으로 같은 내용을 보내 주세요.</p>
+    <p><a class="btn primary" href="mailto:support@racquetpilot.com?subject=TensionPilot%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD&amp;body=%EB%A1%9C%EA%B7%B8%EC%9D%B8%20%EB%B0%A9%EB%B2%95%3A%20Google%20/%20Apple%20%28%ED%95%98%EB%82%98%EB%A7%8C%20%EB%82%A8%EA%B2%A8%20%EC%A3%BC%EC%84%B8%EC%9A%94%29%0A%EC%93%B0%EB%8A%94%20%EA%B8%B0%EA%B8%B0%3A%20iPhone%20/%20Android%0A%0A%EC%9D%B4%20%EB%A1%9C%EA%B7%B8%EC%9D%B8%EC%9C%BC%EB%A1%9C%20%EB%A7%8C%EB%93%A0%20TensionPilot%20%EA%B3%84%EC%A0%95%EA%B3%BC%20%EA%B7%B8%20%EB%B0%B1%EC%97%85%20%EC%82%AC%EB%B3%B8%EC%9D%98%20%EC%82%AD%EC%A0%9C%EB%A5%BC%20%EC%9A%94%EC%B2%AD%ED%95%A9%EB%8B%88%EB%8B%A4.%0A">삭제 요청 메일 쓰기</a></p>
+    <p>그 Google·Apple 계정으로 더는 로그인할 수 없게 되셨다면 메일에 그렇다고 적어 주세요. 저희가 찾을 수 있는 것과 찾을 수 없는 것을 그대로 말씀드려요.</p>
+
+    <h2>꼭 알아 두실 것</h2>
+    <div class="limit">
+      <p>계정을 지우면 저희 기록과 백업에서 지워지고 되돌릴 수 없습니다.</p>
+      <p>구매는 지워지지 않습니다. 환불이 아닙니다.</p>
+      <p>직접 내보내신 백업 파일과 다른 기기에 남은 사본은 저희가 회수할 수 없습니다.</p>
+      <p style="margin-bottom:0">계정을 지워도 <b>늘 남는 것 둘</b>이 있습니다 — 결제·환불 기록과, 무료 이용을 받으셨다는 표시입니다. <b>해당하실 때만 남는 것</b>도 있습니다 — 샵과 연결한 적이 있을 때, Apple 연결 해제가 끝나지 않았을 때, 첫해 할인 자격을 확인한 적이 있을 때입니다. 무엇이 왜 얼마나 남는지는 <a href="#what-stays">아래 표</a>와 처리방침 9번(지워도 남는 것)·8번(기간)에 적혀 있습니다. 휴대폰 안의 기록과 이미 보내신 분석 기록은 계정 삭제로 지워지지 않습니다 — 분석 자료는 앱의 「서버의 내 자료 모두 지우기」로 따로 지웁니다.</p>
+    </div>
+    <p>계정을 지워도 구독은 해지되지 않습니다. 해지는 스토어에서 하셔야 하고, 그대로 두면 계속 청구됩니다. iPhone 은 <a href="https://apps.apple.com/account/subscriptions">App Store 구독 관리</a>, Android 는 <a href="https://play.google.com/store/account/subscriptions">Google Play 구독</a>에서 해지해요.</p>
+
+    <h2 id="what-stays">무엇이 지워지고 무엇이 남나요</h2>
+    <table>
+      <thead><tr><th>자료</th><th>계정 삭제 뒤</th></tr></thead>
+      <tbody>
+        <tr><td>계정 정보 (계정 번호 · 로그인 식별자의 해시) · 로그인 연결</td><td>지워요</td></tr>
+        <tr><td>계정에 올린 백업 사본</td><td>모두 지워요</td></tr>
+        <tr><td>분석 기록 · 참여 등록 · 샵 연결 · 기기 번호</td><td>기기 단위 자료라 계정 삭제와 따로예요. 앱을 지우는 것만으로는 이미 보내신 분석 기록이 지워지지 않습니다. 앱에서 「서버의 내 자료 모두 지우기」를 먼저 눌러 주세요 — <a href="#analysis-only">아래</a>.</td></tr>
+        <tr><td>구매 · 구독</td><td>남아요. 스토어의 거래라 해지·환불은 스토어에서 해요</td></tr>
+        <tr><td>결제 · 환불 기록 (스토어 거래 번호 · 상태 · 시각 · 지운 계정의 번호)</td><td><b>남아요.</b> 환불과 중복 청구를 확인하려고 거래가 끝난 뒤 5년 보관해요. 환불처럼 늦게 오는 기록이 있으면 그 기록부터예요.</td></tr>
+        <tr><td>무료 이용을 받으셨다는 표시 (로그인 식별자의 해시 하나 · 받은 시각)</td><td><b>남아요.</b> 무료 이용이 한 번만 가도록 무료 이용을 제공하는 동안 보관해요. 같은 Google·Apple 로 다시 가입하셔도 무료 이용은 새로 생기지 않아요.</td></tr>
+        <tr><td>Apple 해제를 끝내지 못했다는 기록 (계정 번호 하나 · 시각)</td><td>「Apple로 로그인」을 쓰셨고 Apple 연결 해제를 확인하지 못한 경우에만 남아요. 그때는 삭제 완료 화면에서 따로 알려 드려요.</td></tr>
+        <tr><td>샵에 남는 최소 기록 (샵과 연결한 적이 있을 때만)</td><td>샵이 쓰는 손님 번호와 별칭, 기기 번호를 줄인 해시 8자, 연결·해제 시각이 <b>샵 쪽에</b> 남아요 — 측정값·분석 기록은 들어 있지 않아요.</td></tr>
+        <tr><td>첫해 할인 자격 표시 (Apple 구매 확인값과 계정 번호를 각각 대조용 값으로 바꾼 것 · 확인한 시각 · 기한)</td><td><b>남아요.</b> 그 계정의 첫해 할인 마감까지(최대 약 한 달) 남고, 계정을 지워도 기한까지 남아요. 계정 쪽으로는 되짚을 수 없지만, 같은 Apple 구매 계정으로는 그 기한 동안 할인을 다시 받지 못해요.</td></tr>
+        <tr><td>휴대폰 안의 기록</td><td>지워지지 않아요. 앱을 지우거나 앱 안에서 지워 주세요</td></tr>
+        <tr><td>직접 내보낸 백업 파일</td><td>저희가 회수할 수 없어요</td></tr>
+      </tbody>
+    </table>
+    <p>위에서 「남아요」라고 적은 것들은 라켓·측정·플레이 기록과 분리해 두고, 이름·이메일은 들어 있지 않으며, 다른 데 쓰지 않아요. 해시는 익명이 아니에요 — 하나의 로그인을 가리키므로 개인정보로 다루고, 목적이 끝나면 지워요. 무엇이 남는지는 <a href="/privacy/">개인정보 처리방침</a> 9번에, 기간과 이유는 8번에 적어요.</p>
+
+    <h2>처리 순서와 기간</h2>
+    <ol>
+      <li>요청 메일을 받으면 접수 답장을 보내요.</li>
+      <li>앱에서 같은 Google·Apple 로그인으로 계정을 확인해요. 이메일 주소만으로는 확인하지 않아요.</li>
+      <li>확인되면 바로 지웁니다. 사람이 확인해야 하는 경우에도 요청하신 날부터 <b>10일 안에</b> 결과를 알려 드립니다.</li>
+    </ol>
+
+    <h2 id="analysis-only">계정은 두고 분석 자료만 지우려면</h2>
+    <p>설정 → 데이터 · 개인정보 → 서버의 내 자료 모두 지우기. 분석 기록, 참여 등록, 샵 연결, 이 휴대폰의 기기 번호를 서버에서 지워요. 휴대폰에 있는 기록·백업 파일·구독은 그대로 남고, 측정 기록 보내기는 꺼져요.</p>
+
+    <hr>
+    <p>문의: <a href="mailto:support@racquetpilot.com">support@racquetpilot.com</a> · TensionPilot 은 <b>RacquetPilot LLC</b> 가 운영해요.</p>
+  </section>
+</main>
+
+<footer class="wrap foot"><span>RacquetPilot LLC</span><span class="links"><a href="/privacy/">개인정보 처리방침</a><a href="/support/">지원</a><a href="/delete/">계정 삭제</a><a href="/en/delete/" data-lang-switch="en" hreflang="en">EN</a></span></footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

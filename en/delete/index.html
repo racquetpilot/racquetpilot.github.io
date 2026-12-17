@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delete your account · TensionPilot</title>
+<meta name="description" content="How to request deletion of your TensionPilot account and account backups without the app: what is deleted, what stays, how we confirm it is you, and how it is handled">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://racquetpilot.com/en/delete/">
+<link rel="alternate" hreflang="en" href="https://racquetpilot.com/en/delete/">
+<link rel="alternate" hreflang="ko" href="https://racquetpilot.com/delete/">
+<link rel="alternate" hreflang="x-default" href="https://racquetpilot.com/en/delete/">
+<link rel="icon" href="/assets/icon512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+/* 웹 계정 삭제 확인 상자 — 설정값이 없으면 열리지 않는다 */
+.wd{margin:16px 0 18px}
+.wd h3{margin-top:0}
+.wd ul{margin:8px 0}
+.wd-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 0}
+.wd [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <nav class="nav">
+    <a class="logo" href="/en/"><img src="/assets/logo.png" alt="">RacquetPilot</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M1 2h20M1 8h20M1 14h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+    <ul><li><a href="/en/#app">TensionPilot</a></li><li><a href="/en/learn/">Learn</a></li><li><a href="/en/lab/">Lab</a></li><li><a href="/en/strings/">Strings</a></li><li><a href="/en/support/">Support</a></li><li><a class="lang" href="/delete/" data-lang-switch="ko" hreflang="ko">한국어</a></li></ul>
+    <a class="btn small primary" href="/en/beta/">Join the beta</a>
+  </nav>
+</header>
+
+<main class="wrap prose">
+  <section class="block">
+    <span class="lbl">Account deletion</span>
+    <h1>Delete your TensionPilot account</h1>
+    <p>This is how to delete the account you created by signing in with Google or Apple in the <b>TensionPilot</b> app (by <b>RacquetPilot LLC</b>). You can request it here without the app.</p>
+    <p lang="ko">한국어: <a href="/delete/" data-lang-switch="ko" hreflang="ko">TensionPilot 계정 삭제 요청</a></p>
+
+    <h2>Delete it in the app</h2>
+    <p>You can delete your account in the app. Settings → Account &amp; backup → Delete account.</p>
+    <ul>
+      <li>Please sign in again so we know it is you, then delete.</li>
+      <li>If the connection drops, deletion continues from the same place next time. We don't show it as deleted until the account and its backup copies have been removed.</li>
+    </ul>
+
+    <h2>Delete it without the app</h2>
+    <p>We do not keep your email address. An email address alone does not tell us which account is yours, and identity documents would not help us find it either. To delete an account, you confirm it once by signing in with the same Google or Apple account.</p>
+    <div id="web-delete" class="limit wd" hidden>
+      <div data-state="begin">
+        <h3 tabindex="-1">Delete it on this page</h3>
+        <p>Sign in with the Google or Apple account you used to sign up, so we know it is you. We show you what will be deleted first, and nothing is deleted until you press "Delete account". Signing in alone deletes nothing and does not create an account.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Confirm it's you</button></div>
+      </div>
+      <div data-state="choose" hidden>
+        <h3 tabindex="-1">Choose the sign-in you used to sign up</h3>
+        <p>This check has a time limit. If it runs out, you start again.</p>
+        <div class="wd-row" data-providers data-apple="Continue with Apple"></div>
+        <div class="wd-row"><button type="button" class="btn secondary small" data-act="cancel">Cancel</button></div>
+      </div>
+      <div data-state="busy" hidden><h3 tabindex="-1">Checking…</h3></div>
+      <div data-state="active" hidden>
+        <h3 tabindex="-1">Delete this account?</h3>
+        <ul>
+          <li>Sign-in: <b data-slot="providers"></b></li>
+          <li>Backup copies on the account: <b data-slot="backups"></b> — all deleted</li>
+        </ul>
+        <p data-slot="subs" hidden><b>A subscription is still set to renew.</b> Deleting your account does not cancel it, and billing continues. Cancel it in the store — <span data-sub="apple">iPhone: <a href="https://apps.apple.com/account/subscriptions">App Store subscriptions</a></span> <span data-sub="google">Android: <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a></span></p>
+        <p>Some information stays — see <a href="#what-stays">what is deleted and what stays</a>. This cannot be undone. If you wait too long, you start again.</p>
+        <div class="wd-row"><button type="button" class="btn" data-act="confirm">Delete account</button><button type="button" class="btn secondary" data-act="cancel">Cancel</button></div>
+      </div>
+      <div data-state="resume" hidden>
+        <h3 tabindex="-1">A deletion you started earlier has not finished</h3>
+        <p>Press "Continue deleting" to delete what is left.</p>
+        <div class="wd-row"><button type="button" class="btn" data-act="confirm">Continue deleting</button><button type="button" class="btn secondary" data-act="cancel">Cancel</button></div>
+      </div>
+      <div data-state="deleted" hidden>
+        <h3 tabindex="-1">Your account is deleted</h3>
+        <p>We deleted this account and its backup copies. What stays is listed in the table below. Cancel any subscription in the store yourself. Records on your phone stay until you delete the app or delete them in the app.</p>
+        <p data-note="apple" hidden><b>We could not confirm that the Apple connection was released, though.</b> You can stop it yourself in the list of apps that use Sign in with Apple — in your Apple account settings or at <a href="https://appleid.apple.com/">appleid.apple.com</a>. One more thing stays in this case — a record that the Apple release did not finish, holding one account number and the time. This notice appears only while that record exists.</p>
+      </div>
+      <div data-state="pending" hidden>
+        <h3 tabindex="-1">Deletion received — not finished yet</h3>
+        <p>Part of the clean-up has not finished, so this is not complete. Press "Check status again" to continue it and see the result.</p>
+        <p data-note="still" hidden><b>Still in progress.</b> Try again in a little while.</p>
+        <p data-note="offline" hidden><b>We could not connect.</b> Try again in a little while.</p>
+        <p>If you close this tab, this page forgets the check value. Then sign in again here to pick up the same deletion.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="status">Check status again</button></div>
+      </div>
+      <div data-state="unknown" hidden>
+        <h3 tabindex="-1">We can't check the status right now</h3>
+        <p>This does not mean it is deleted. Sign in again to continue a deletion that is in progress.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Sign in again</button></div>
+      </div>
+      <div data-state="no-account" hidden>
+        <h3 tabindex="-1">No account is linked to this sign-in</h3>
+        <p>It was already deleted, or this sign-in was never used to sign up. Nothing was created. If you signed up with the other one (Google or Apple), check with that.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Try another sign-in</button></div>
+      </div>
+      <div data-state="rejected" hidden>
+        <h3 tabindex="-1">We couldn't confirm it's you</h3>
+        <p>The sign-in was not accepted, or the time ran out. Nothing was deleted. Please start again.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Start again</button></div>
+      </div>
+      <div data-state="changed" hidden>
+        <h3 tabindex="-1">The account changed after the check</h3>
+        <p>A new account was created with this sign-in after you confirmed. Nothing was deleted. Please start again.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Start again</button></div>
+      </div>
+      <div data-state="error" hidden>
+        <h3 tabindex="-1">This page can't continue right now</h3>
+        <p>We could not connect. Nothing was deleted. Try again later, or send the email request below.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Try again</button></div>
+      </div>
+      <div data-state="unsure" hidden>
+        <h3 tabindex="-1">We couldn't confirm the result</h3>
+        <p>The request did not complete, so we don't know whether the account was deleted. Don't treat it as deleted. Sign in again to see where it stands.</p>
+        <div class="wd-row"><button type="button" class="btn primary" data-act="start">Sign in again</button></div>
+      </div>
+    </div>
+    <p>The quickest way is to install the app again, sign in with the same account, and delete the account in Settings. If reinstalling is not an option, send us the request below — a person reads it and replies with where to confirm. Sending the email does not delete anything by itself.</p>
+
+    <h3>Request it by email</h3>
+    <p>The button opens your mail app with the subject and text filled in. If no mail app opens, send the same details to <b>support@racquetpilot.com</b>.</p>
+    <p><a class="btn primary" href="mailto:support@racquetpilot.com?subject=TensionPilot%20account%20deletion%20request&amp;body=Sign-in%20method%3A%20Google%20/%20Apple%20%28keep%20one%29%0ADevice%3A%20iPhone%20/%20Android%0A%0AI%20request%20deletion%20of%20the%20TensionPilot%20account%20created%20with%20this%20sign-in%2C%20and%20its%20backup%20copies.%0A">Write a deletion request</a></p>
+    <p>If you can no longer sign in with that Google or Apple account, say so in your email. We will tell you plainly what we can and cannot find.</p>
+
+    <h2>Before you delete</h2>
+    <div class="limit">
+      <p>Deleting your account removes it from our records and backups, and it cannot be undone.</p>
+      <p>Purchases are not deleted. This is not a refund.</p>
+      <p>We cannot retrieve backup files you exported yourself or copies left on other devices.</p>
+      <p style="margin-bottom:0"><b>Two things always stay</b> after you delete your account: the payment and refund records, and the mark that the free month was used. <b>Others stay only if they apply to you</b> — if you ever linked to a shop, if an Apple release did not finish, or if we checked your first-year discount eligibility. What stays, why and for how long is in the <a href="#what-stays">table below</a> and in sections 9 (what stays after deletion) and 8 (periods) of the privacy policy. Records on your phone and the analysis records you already sent are not deleted with the account — use "Delete all my data on the server" in the app for those.</p>
+    </div>
+    <p>Deleting your account does not cancel your subscription. You cancel that in the store; otherwise billing continues. On iPhone use <a href="https://apps.apple.com/account/subscriptions">App Store subscriptions</a>; on Android use <a href="https://play.google.com/store/account/subscriptions">Google Play subscriptions</a>.</p>
+
+    <h2 id="what-stays">What is deleted and what stays</h2>
+    <table>
+      <thead><tr><th>Data</th><th>After account deletion</th></tr></thead>
+      <tbody>
+        <tr><td>Account record (account number · a hash of your sign-in identifier) · sign-in links</td><td>Deleted</td></tr>
+        <tr><td>Backup copies stored for the account</td><td>All deleted</td></tr>
+        <tr><td>Analysis records · participation · shop links · device ID</td><td>These belong to the device, not the account. Deleting the app does not delete the analysis records you already sent. Use "Delete all my data on the server" in the app first — <a href="#analysis-only">see below</a>.</td></tr>
+        <tr><td>Purchases · subscription</td><td>Stay. They are store transactions; cancel or ask for a refund in the store</td></tr>
+        <tr><td>Payment and refund records (the store transaction number, its state and time, and the deleted account's number)</td><td><b>Stay.</b> Kept for five years after the transaction ends so we can handle refunds and duplicate charges. If a later record arrives, such as a refund, the five years run from that record.</td></tr>
+        <tr><td>A mark that the free month was used (one hash of your sign-in identifier and the time it was given)</td><td><b>Stays.</b> Kept for as long as we offer the free month so the free month is only given once. Signing up again with the same Google or Apple account does not start a new one.</td></tr>
+        <tr><td>A record that the Apple release did not finish (one account number and the time)</td><td>Stays only if you used Sign in with Apple and we could not confirm that the Apple connection was released. If so, the completion screen tells you.</td></tr>
+        <tr><td>A minimal record with a shop (only if you ever linked to one)</td><td>The customer number and nickname that shop uses, eight characters of a hash of your device number, and when the link was made and ended stay <b>in that shop's record</b> — it holds none of your measurements or analysis records.</td></tr>
+        <tr><td>First-year discount eligibility mark (a comparison value made from your Apple purchase receipt and one made from your account number · the time we checked · a deadline)</td><td><b>Stays.</b> Until that account's first-year discount deadline (about one month at most), and it stays until that deadline even after you delete your account. It can no longer be traced back to an account, but the same Apple purchase account cannot get the discount again while it lasts.</td></tr>
+        <tr><td>Records on your phone</td><td>Not deleted. Delete the app, or delete them in the app</td></tr>
+        <tr><td>Backup files you exported</td><td>We can't retrieve them</td></tr>
+      </tbody>
+    </table>
+    <p>Everything marked "stays" above is kept apart from your racquets, measurements and play records, contains no name or email, and is used for nothing else. A hash is not anonymous — it still points at one sign-in, so we treat it as personal data and delete it when its purpose ends. Section 9 of the <a href="/en/privacy/">privacy policy</a> lists what stays, and section 8 gives the periods and reasons.</p>
+
+    <h2>How it's handled, and how long it takes</h2>
+    <ol>
+      <li>When your email arrives, we reply to confirm we have it.</li>
+      <li>We confirm the account with the same Google or Apple sign-in in the app. An email address alone is not treated as confirmation.</li>
+      <li>Once we have confirmed it, we delete it right away. Even when a person has to check, we tell you the result <b>within 10 days</b> of your request.</li>
+    </ol>
+
+    <h2 id="analysis-only">Keep the account, delete only analysis data</h2>
+    <p>Settings → Data &amp; privacy → Delete all my data on the server. This deletes your analysis records, participation registration, shop links and this phone's device ID from our server. The records, backup files and subscription on this phone stay, and sending turns off.</p>
+
+    <hr>
+    <p>Contact: <a href="mailto:support@racquetpilot.com">support@racquetpilot.com</a> · TensionPilot is operated by <b>RacquetPilot LLC</b>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot"><span>RacquetPilot LLC</span><span class="links"><a href="/en/privacy/">Privacy</a><a href="/en/support/">Support</a><a href="/en/delete/">Delete account</a><a href="/delete/" data-lang-switch="ko" hreflang="ko">한국어</a></span></footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

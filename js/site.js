@@ -26,7 +26,7 @@
   // 언어: 정적 사이트라 서버가 못 고른다. 첫 방문에만 브라우저 언어로 안내하고, 스위치를 누르면 그 선택을 기억한다.
   // 검색 로봇과 미리보기 봇은 건드리지 않는다. 짝이 있는 페이지에서만 움직인다.
   try{
-    var PAIRS=['/','/lab/','/strings/','/beta/','/support/','/privacy/'];
+    var PAIRS=['/','/lab/','/strings/','/beta/','/support/','/privacy/','/delete/'];
     var lang=document.documentElement.lang||'ko';
     var path=location.pathname.replace(/index\.html$/,'');
     var base=path.replace(/^\/en\//,'/');
