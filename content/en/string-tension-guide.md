@@ -74,7 +74,7 @@ Stack those four together and "my friend strings at 52" is background informatio
 
 When you ask for 52, that's the reference the machine pulls each string to. But between the pull, the clamp, the next string and the knots, strings settle a little through friction and relaxation. Measure the stringbed right after it comes off the machine and it reads lower than the machine number. That's normal. It isn't the stringer's mistake or the measuring tool's. The machine number is the target for the pull; the bed tension is the outcome. They were never the same quantity.
 
-So walking back into the shop with "it doesn't read 52" puts the stringer in an awkward spot for no reason. The comparison that matters is against your own day one, not the machine number. That's what the RacquetPilot app is built around: tap the strings, the microphone picks up the vibration, and you get a tension estimate plus what percent of day one is left. Treat the absolute tension as an estimate grounded in our own measurements; the number we put front and centre is the percentage. Measure once on day one and every later reading answers "how much is left" without argument.
+So walking back into the shop with "it doesn't read 52" puts the stringer in an awkward spot for no reason. The comparison that matters is against your own day one, not the machine number. That's what the RacquetPilot app is built around: tap the strings, the microphone picks up the vibration, and you get a tension estimate plus what percent of day one is left. Treat the absolute tension as an estimate grounded in our own measurements; the number we put front and center is the percentage. Measure once on day one and every later reading answers "how much is left" without argument.
 
 ## Limits
 
